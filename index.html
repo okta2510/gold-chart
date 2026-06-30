@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Gold Chart</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    body {
+      font-family: Arial;
+      background: #f5f5f5;
+      padding: 20px;
+    }
+    .wrap {
+      max-width: 1000px;
+      margin: auto;
+    }
+    canvas {
+      background: white;
+      padding: 20px;
+      border-radius: 12px;
+      margin-bottom: 30px;
+    }
+  </style>
+</head>
+<body>
+
+<div class="wrap">
+  <h2>📊 Harga Emas Pegadaian</h2>
+
+  <canvas id="jual"></canvas>
+  <canvas id="beli"></canvas>
+</div>
+
+<script>
+  async function load() {
+    const res = await fetch("http://localhost:3001/api/gold");
+    const json = await res.json();
+
+    const data = json.data.allGrafik;
+
+    const jual = data.find(i => i.tipe === "jual" && i.timeInterval === 30);
+    const beli = data.find(i => i.tipe === "beli" && i.timeInterval === 30);
+
+    const format = (list) =>
+      list.slice().reverse().map(i => ({
+        date: i.lastUpdate.split(" ")[0],
+        price: Number(i.harga)
+      }));
+
+    const jualData = format(jual.jsonFluktuasi.priceList);
+    const beliData = format(beli.jsonFluktuasi.priceList);
+
+    new Chart(document.getElementById("jual"), {
+      type: "line",
+      data: {
+        labels: jualData.map(i => i.date),
+        datasets: [{
+          label: "Jual",
+          data: jualData.map(i => i.price),
+          borderColor: "red",
+          tension: 0.3
+        }]
+      }
+    });
+
+    new Chart(document.getElementById("beli"), {
+      type: "line",
+      data: {
+        labels: beliData.map(i => i.date),
+        datasets: [{
+          label: "Beli",
+          data: beliData.map(i => i.price),
+          borderColor: "green",
+          tension: 0.3
+        }]
+      }
+    });
+  }
+
+  load();
+</script>
+
+</body>
+</html>

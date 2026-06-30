@@ -1,0 +1,33 @@
+# OS files
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+logs/
+
+# Dependencies
+node_modules/
+vendor/
+venv/
+.env/
+
+# Build output
+dist/
+build/
+out/
+
+# IDE/editor settings
+.vscode/
+.idea/
+*.swp
+
+# Cache
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Misc
+*.tmp
+*.bak
